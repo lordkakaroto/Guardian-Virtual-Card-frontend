@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up Free - GuardianPay</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* EXACT COPY OF YOUR ORIGINAL CSS */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --secondary: #4cc9f0;
+            --success: #2ecc71;
+            --warning: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --border: #e9ecef;
+            --card-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-light {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-light:hover {
+            background: var(--light);
+        }
+
+        /* Sign Up Page Specific Styles */
+        .signup-page {
+            padding: 80px 0;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+        }
+
+        .signup-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .signup-hero {
+            text-align: left;
+        }
+
+        .signup-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            line-height: 1.2;
+        }
+
+        .signup-hero p {
+            font-size: 1.3rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .benefits-list li {
+            padding: 12px 0;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+
+        .benefits-list li i {
+            color: var(--success);
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+
+        .signup-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 50px;
+            box-shadow: var(--shadow);
+        }
+
+        .signup-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .signup-header h2 {
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .signup-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .user-type-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: var(--light);
+            padding: 8px;
+            border-radius: 50px;
+        }
+
+        .user-type-btn {
+            flex: 1;
+            text-align: center;
+            padding: 15px 20px;
+            background: transparent;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        .user-type-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 6px;
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .checkbox-group {
+            margin: 25px 0;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            cursor: pointer;
+            font-weight: normal;
+            line-height: 1.5;
+        }
+
+        .checkbox-label input {
+            display: none;
+        }
+
+        .checkmark {
+            min-width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            margin-right: 12px;
+            position: relative;
+            transition: all 0.3s;
+            margin-top: 2px;
+        }
+
+        .checkbox-label input:checked + .checkmark {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .checkbox-label input:checked + .checkmark::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 14px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .checkbox-label a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .checkbox-label a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-full {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+        }
+
+        .signup-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid var(--border);
+        }
+
+        .signup-footer p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .signup-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .signup-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: var(--gray);
+            box-shadow: var(--shadow);
+            margin-top: 15px;
+        }
+
+        .security-badge i {
+            color: var(--success);
+            margin-right: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .signup-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .signup-hero {
+                text-align: center;
+            }
+
+            .signup-hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .signup-page {
+                padding: 40px 0;
+            }
+
+            .signup-card {
+                padding: 30px 25px;
+                margin: 0 10px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .user-type-selector {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        /* Error Message */
+        .error-message {
+            background: #ffe6e6;
+            border: 2px solid #ffb3b3;
+            color: #d63031;
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .error-message i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #e6ffe6;
+            border: 2px solid #b3ffb3;
+            color: #27ae60;
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .success-message i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>GuardianPay</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#features">Features</a></li>
+                        <li><a href="index.html#how-it-works">How It Works</a></li>
+                        <li><a href="index.html#testimonials">Testimonials</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" onclick="window.location.href='login.html'">Log In</button>
+                    <button class="btn btn-primary" onclick="window.location.href='signup.html'">Sign Up Free</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sign Up Page Content -->
+    <div class="signup-page">
+        <div class="container">
+            <div class="signup-container">
+                <!-- Left Side - Hero Content -->
+                <div class="signup-hero">
+                    <h1>Start Your Family's Financial Journey Today</h1>
+                    <p>Join thousands of parents and teens using GuardianPay to build financial literacy and responsibility.</p>
+                    
+                    <ul class="benefits-list">
+                        <li><i class="fas fa-check"></i> <strong>Secure virtual cards</strong> for online shopping</li>
+                        <li><i class="fas fa-check"></i> <strong>Real-time spending controls</strong> and limits</li>
+                        <li><i class="fas fa-check"></i> <strong>Mobile money integration</strong> for easy funding</li>
+                        <li><i class="fas fa-check"></i> <strong>Financial education tools</strong> for teens</li>
+                        <li><i class="fas fa-check"></i> <strong>Instant transaction alerts</strong> for parents</li>
+                        <li><i class="fas fa-check"></i> <strong>Bank-level security</strong> and encryption</li>
+                    </ul>
+
+                    <div class="security-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Trusted by 50,000+ families worldwide</span>
+                    </div>
+                </div>
+
+                <!-- Right Side - Sign Up Form -->
+                <div class="signup-card">
+                    <div class="signup-header">
+                        <h2>Create Your Account</h2>
+                        <p>Join GuardianPay in under 2 minutes</p>
+                    </div>
+
+                    <div id="errorMessage" class="error-message" style="display: none;">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span id="errorText"></span>
+                    </div>
+
+                    <div id="successMessage" class="success-message" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="successText"></span>
+                    </div>
+
+                    <form id="signupForm">
+                        <div class="user-type-selector">
+                            <button type="button" class="user-type-btn active" data-role="guardian">
+                                <i class="fas fa-user-shield"></i> Guardian
+                            </button>
+                            <button type="button" class="user-type-btn" data-role="youth">
+                                <i class="fas fa-user-graduate"></i> Youth
+                            </button>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required placeholder="Enter your first name">
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required placeholder="Enter your last name">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+                        </div>
+
+                        <div class="form-group" id="guardianFields">
+                            <label for="mobileMoney">Mobile Money Number *</label>
+                            <input type="tel" id="mobileMoney" name="mobileMoney" required placeholder="Enter your mobile money number">
+                            <small>Used for funding your teen's virtual card</small>
+                        </div>
+
+                        <div class="form-group" id="youthFields" style="display: none;">
+                            <label for="guardianEmail">Guardian's Email *</label>
+                            <input type="email" id="guardianEmail" name="guardianEmail" placeholder="Enter guardian's email address">
+                            <small>We'll send an approval request to your guardian</small>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="password">Password *</label>
+                                <input type="password" id="password" name="password" required placeholder="Create a password" minlength="6">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm Password *</label>
+                                <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+                            </div>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="acceptTerms" name="acceptTerms" required>
+                                <span class="checkmark"></span>
+                                I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a> *
+                            </label>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="marketingEmails" name="marketingEmails">
+                                <span class="checkmark"></span>
+                                Send me product updates, financial tips, and educational content
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                            <i class="fas fa-user-plus"></i> Create Account Free
+                        </button>
+                    </form>
+
+                    <div class="signup-footer">
+                        <p>Already have an account? <a href="login.html">Sign in here</a></p>
+                        <div class="security-badge">
+                            <i class="fas fa-lock"></i>
+                            <span>Your data is securely encrypted</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GuardianPay</h3>
+                    <p>Financial freedom for teens, peace of mind for parents.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Product</h3>
+                    <ul>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 GuardianPay. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Application state
+        let currentUserType = 'guardian';
+        let isLoading = false;
+
+        // DOM Elements
+        const userTypeBtns = document.querySelectorAll('.user-type-btn');
+        const guardianFields = document.getElementById('guardianFields');
+        const youthFields = document.getElementById('youthFields');
+        const signupForm = document.getElementById('signupForm');
+        const errorMessage = document.getElementById('errorMessage');
+        const errorText = document.getElementById('errorText');
+        const successMessage = document.getElementById('successMessage');
+        const successText = document.getElementById('successText');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Initialize the application
+        function init() {
+            setupEventListeners();
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // User type selection
+            userTypeBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const role = e.target.closest('.user-type-btn').dataset.role;
+                    selectUserType(role);
+                });
+            });
+
+            // Form submission
+            signupForm.addEventListener('submit', handleFormSubmit);
+
+            // Real-time password validation
+            document.getElementById('confirmPassword').addEventListener('input', validatePasswordMatch);
+        }
+
+        // Handle user type selection
+        function selectUserType(role) {
+            currentUserType = role;
+            
+            // Update button states
+            userTypeBtns.forEach(btn => {
+                if (btn.dataset.role === role) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Show/hide relevant fields
+            if (role === 'guardian') {
+                guardianFields.style.display = 'block';
+                youthFields.style.display = 'none';
+                document.getElementById('mobileMoney').required = true;
+                document.getElementById('guardianEmail').required = false;
+            } else {
+                guardianFields.style.display = 'none';
+                youthFields.style.display = 'block';
+                document.getElementById('mobileMoney').required = false;
+                document.getElementById('guardianEmail').required = true;
+            }
+
+            hideMessages();
+        }
+
+        // Validate password match in real-time
+        function validatePasswordMatch() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (confirmPassword && password !== confirmPassword) {
+                showError('Passwords do not match');
+            } else if (confirmPassword && password === confirmPassword) {
+                hideMessages();
+            }
+        }
+
+        // Handle form submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            if (isLoading) return;
+
+            // Validate form
+            if (!validateForm()) {
+                return;
+            }
+
+            // Show loading state
+            setLoadingState(true);
+
+            // Simulate API call (replace with actual API call)
+            setTimeout(() => {
+                setLoadingState(false);
+                showSuccess('Account created successfully! Redirecting to dashboard...');
+                
+                // In a real application, you would redirect to dashboard
+                setTimeout(() => {
+                    // window.location.href = 'dashboard.html';
+                    console.log('Redirecting to dashboard...');
+                }, 2000);
+            }, 2000);
+        }
+
+        // Validate form data
+        function validateForm() {
+            const formData = new FormData(signupForm);
+            const firstName = formData.get('firstName');
+            const lastName = formData.get('lastName');
+            const email = formData.get('email');
+            const phone = formData.get('phone');
+            const password = formData.get('password');
+            const confirmPassword = formData.get('confirmPassword');
+            const acceptTerms = document.getElementById('acceptTerms').checked;
+
+            // Basic validation
+            if (!firstName || !lastName || !email || !phone || !password || !confirmPassword) {
+                showError('Please fill in all required fields');
+                return false;
+            }
+
+            if (!/\S+@\S+\.\S+/.test(email)) {
+                showError('Please enter a valid email address');
+                return false;
+            }
+
+            if (password.length < 6) {
+                showError('Password must be at least 6 characters long');
+                return false;
+            }
+
+            if (password !== confirmPassword) {
+                showError('Passwords do not match');
+                return false;
+            }
+
+            if (!acceptTerms) {
+                showError('You must accept the Terms of Service and Privacy Policy');
+                return false;
+            }
+
+            // Role-specific validation
+            if (currentUserType === 'guardian') {
+                const mobileMoney = formData.get('mobileMoney');
+                if (!mobileMoney) {
+                    showError('Mobile money number is required for guardian accounts');
+                    return false;
+                }
+            } else {
+                const guardianEmail = formData.get('guardianEmail');
+                if (!guardianEmail || !/\S+@\S+\.\S+/.test(guardianEmail)) {
+                    showError('Please enter a valid guardian email address');
+                    return false;
+                }
+            }
+
+            hideMessages();
+            return true;
+        }
+
+        // Show error message
+        function showError(message) {
+            errorText.textContent = message;
+            errorMessage.style.display = 'flex';
+            successMessage.style.display = 'none';
+        }
+
+    // In your existing handleFormSubmit function, replace the success part:
+function handleFormSubmit(e) {
+    e.preventDefault();
+    
+    if (isLoading) return;
+
+    // Validate form
+    if (!validateForm()) {
+        return;
+    }
+
+    // Show loading state
+    setLoadingState(true);
+
+    // Simulate API call
+    setTimeout(() => {
+        setLoadingState(false);
+        showSuccess('Account created successfully! Redirecting to dashboard...');
+        
+        // Redirect to dashboard after successful registration
+        setTimeout(() => {
+            window.location.href = 'dashboard.html';
+        }, 2000);
+    }, 2000);
+}
+
+        // Set loading state
+        function setLoadingState(loading) {
+            isLoading = loading;
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (loading) {
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+                submitBtn.disabled = true;
+            } else {
+                submitBtn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account Free';
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Initialize the application
+        init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - GuardianPay</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* EXACT COPY OF YOUR ORIGINAL CSS */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --secondary: #4cc9f0;
+            --success: #2ecc71;
+            --warning: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --border: #e9ecef;
+            --card-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Dashboard Specific Styles */
+        .dashboard-page {
+            padding: 40px 0;
+            min-height: calc(100vh - 80px);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .user-info h3 {
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .user-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        /* Cards Section */
+        .cards-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-title h2 {
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card-item {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .card-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-type {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .card-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #e6ffe6;
+            color: var(--success);
+        }
+
+        .status-frozen {
+            background: #ffe6e6;
+            color: var(--warning);
+        }
+
+        .card-number {
+            font-family: monospace;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .card-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .card-balance {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.8rem;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .action-item {
+            text-align: center;
+            padding: 20px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-item:hover {
+            border-color: var(--primary);
+            background: var(--light);
+        }
+
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .action-item h4 {
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .action-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Recent Activity */
+        .recent-activity {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .activity-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-info h4 {
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .activity-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .activity-amount {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .amount-positive {
+            color: var(--success);
+        }
+
+        .amount-negative {
+            color: var(--warning);
+        }
+
+        /* Sidebar */
+        .dashboard-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Balance Card */
+        .balance-card {
+            background: var(--card-bg);
+            color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .balance-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .balance-amount {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .balance-stats {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* Youth Management */
+        .youth-management {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .youth-list {
+            margin-top: 20px;
+        }
+
+        .youth-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .youth-item:last-child {
+            border-bottom: none;
+        }
+
+        .youth-info h4 {
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .youth-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .youth-balance {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        /* Spending Limits */
+        .spending-limits {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .limit-item {
+            margin-bottom: 20px;
+        }
+
+        .limit-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .limit-header h4 {
+            color: var(--primary-dark);
+        }
+
+        .limit-amount {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .limit-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .limit-progress {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+
+        .progress-safe {
+            background: var(--success);
+        }
+
+        .progress-warning {
+            background: var(--warning);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-sidebar {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .card-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--border);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>GuardianPay</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#features">Features</a></li>
+                        <li><a href="index.html#how-it-works">How It Works</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <div class="user-profile">
+                        <div class="user-avatar">''</div>
+                        <div class="user-info">
+                            <h3>""</h3>
+                            <p>Guardian Account</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-page">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <div class="welcome-section">
+                    <h1>Welcome back, John! 👋</h1>
+                    <p>Here's what's happening with your family's finances today</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Create New Card
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Main Content -->
+                <div class="dashboard-main">
+                    <!-- Virtual Cards Section -->
+                    <div class="cards-section">
+                        <div class="section-title">
+                            <h2>Virtual Cards</h2>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-eye"></i> View All
+                            </button>
+                        </div>
+                        
+                        <div class="cards-grid">
+                            <!-- Card 1 -->
+                            <div class="card-item">
+                                <div class="card-header">
+                                    <div class="card-type">Teen Card</div>
+                                    <div class="card-status status-active">Active</div>
+                                </div>
+                                <div class="card-number">**** **** **** 4512</div>
+                                <div class="card-details">
+                                    <div>Emily Doe</div>
+                                    <div>08/25</div>
+                                </div>
+                                <div class="card-balance">$125.50</div>
+                                <div class="card-actions">
+                                    <button class="btn btn-outline btn-small">
+                                        <i class="fas fa-snowflake"></i> Freeze
+                                    </button>
+                                    <button class="btn btn-primary btn-small">
+                                        <i class="fas fa-plus"></i> Add Funds
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="card-item">
+                                <div class="card-header">
+                                    <div class="card-type">Teen Card</div>
+                                    <div class="card-status status-active">Active</div>
+                                </div>
+                                <div class="card-number">**** **** **** 7823</div>
+                                <div class="card-details">
+                                    <div>Mike Doe</div>
+                                    <div>11/25</div>
+                                </div>
+                                <div class="card-balance">$89.25</div>
+                                <div class="card-actions">
+                                    <button class="btn btn-outline btn-small">
+                                        <i class="fas fa-snowflake"></i> Freeze
+                                    </button>
+                                    <button class="btn btn-primary btn-small">
+                                        <i class="fas fa-plus"></i> Add Funds
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h2 style="margin-bottom: 25px; color: var(--primary-dark);">Quick Actions</h2>
+                        <div class="actions-grid">
+                            <div class="action-item" onclick="handleAction('addFunds')">
+                                <div class="action-icon">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </div>
+                                <h4>Add Funds</h4>
+                                <p>Top up any card</p>
+                            </div>
+                            <div class="action-item" onclick="handleAction('createCard')">
+                                <div class="action-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <h4>New Card</h4>
+                                <p>Create virtual card</p>
+                            </div>
+                            <div class="action-item" onclick="handleAction('setLimits')">
+                                <div class="action-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h4>Set Limits</h4>
+                                <p>Spending controls</p>
+                            </div>
+                            <div class="action-item" onclick="handleAction('viewReports')">
+                                <div class="action-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <h4>Reports</h4>
+                                <p>Spending analytics</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="recent-activity">
+                        <h2 style="margin-bottom: 25px; color: var(--primary-dark);">Recent Activity</h2>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-info">
+                                    <h4>Netflix Subscription</h4>
+                                    <p>Emily's Card • Today, 2:30 PM</p>
+                                </div>
+                                <div class="activity-amount amount-negative">-$15.99</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-info">
+                                    <h4>Mobile Top-up</h4>
+                                    <p>Mike's Card • Today, 1:15 PM</p>
+                                </div>
+                                <div class="activity-amount amount-negative">-$10.00</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-info">
+                                    <h4>Funds Added</h4>
+                                    <p>Emily's Card • Yesterday, 5:45 PM</p>
+                                </div>
+                                <div class="activity-amount amount-positive">+$50.00</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-info">
+                                    <h4>Online Game Purchase</h4>
+                                    <p>Mike's Card • Yesterday, 3:20 PM</p>
+                                </div>
+                                <div class="activity-amount amount-negative">-$29.99</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-info">
+                                    <h4>Weekly Allowance</h4>
+                                    <p>Auto-transfer • Monday, 9:00 AM</p>
+                                </div>
+                                <div class="activity-amount amount-positive">+$25.00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="dashboard-sidebar">
+                    <!-- Total Balance -->
+                    <div class="balance-card">
+                        <h3>Total Family Balance</h3>
+                        <div class="balance-amount">$214.75</div>
+                        <div class="balance-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">2</div>
+                                <div class="stat-label">Active Cards</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">$125</div>
+                                <div class="stat-label">Spent This Week</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Youth Management -->
+                    <div class="youth-management">
+                        <h3 style="margin-bottom: 20px; color: var(--primary-dark);">Youth Accounts</h3>
+                        <div class="youth-list">
+                            <div class="youth-item">
+                                <div class="youth-info">
+                                    <h4>Emily Doe</h4>
+                                    <p>Age 16 • Student</p>
+                                </div>
+                                <div class="youth-balance">$125.50</div>
+                            </div>
+                            <div class="youth-item">
+                                <div class="youth-info">
+                                    <h4>Mike Doe</h4>
+                                    <p>Age 14 • Student</p>
+                                </div>
+                                <div class="youth-balance">$89.25</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 15px;">
+                            <i class="fas fa-user-plus"></i> Add Youth
+                        </button>
+                    </div>
+
+                    <!-- Spending Limits -->
+                    <div class="spending-limits">
+                        <h3 style="margin-bottom: 20px; color: var(--primary-dark);">Spending Limits</h3>
+                        <div class="limit-item">
+                            <div class="limit-header">
+                                <h4>Daily Limit</h4>
+                                <div class="limit-amount">$45 / $50</div>
+                            </div>
+                            <div class="limit-bar">
+                                <div class="limit-progress progress-warning" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="limit-item">
+                            <div class="limit-header">
+                                <h4>Weekly Limit</h4>
+                                <div class="limit-amount">$125 / $200</div>
+                            </div>
+                            <div class="limit-bar">
+                                <div class="limit-progress" style="width: 62%"></div>
+                            </div>
+                        </div>
+                        <div class="limit-item">
+                            <div class="limit-header">
+                                <h4>Monthly Limit</h4>
+                                <div class="limit-amount">$325 / $800</div>
+                            </div>
+                            <div class="limit-bar">
+                                <div class="limit-progress progress-safe" style="width: 40%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GuardianPay</h3>
+                    <p>Financial freedom for teens, peace of mind for parents.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Product</h3>
+                    <ul>
+                        <li><a href="index.html#features">Features</a></li>
+                        <li><a href="index.html#how-it-works">How It Works</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 GuardianPay. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dashboard functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize dashboard with sample data
+            initializeDashboard();
+            
+            // Set up event listeners
+            setupDashboardEvents();
+        });
+
+        function initializeDashboard() {
+            // Update current date and time
+            updateDateTime();
+            
+            // Load user data
+            loadUserData();
+            
+            // Set up auto-refresh for real-time data
+            setInterval(updateRealTimeData, 30000); // Every 30 seconds
+        }
+
+        function setupDashboardEvents() {
+            // Card action buttons
+            document.querySelectorAll('.card-actions .btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const action = this.querySelector('i').className;
+                    const cardNumber = this.closest('.card-item').querySelector('.card-number').textContent;
+                    
+                    if (action.includes('snowflake')) {
+                        toggleCardFreeze(cardNumber);
+                    } else if (action.includes('plus')) {
+                        addFundsToCard(cardNumber);
+                    }
+                });
+            });
+
+            // Quick actions
+            document.querySelectorAll('.action-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const action = this.querySelector('h4').textContent;
+                    handleQuickAction(action);
+                });
+            });
+        }
+
+        function handleQuickAction(action) {
+            switch(action) {
+                case 'Add Funds':
+                    showAddFundsModal();
+                    break;
+                case 'New Card':
+                    showCreateCardModal();
+                    break;
+                case 'Set Limits':
+                    showLimitsModal();
+                    break;
+                case 'Reports':
+                    showReportsModal();
+                    break;
+            }
+        }
+
+        function toggleCardFreeze(cardNumber) {
+            const cardItem = document.querySelector(`.card-number:contains("${cardNumber}")`).closest('.card-item');
+            const statusElement = cardItem.querySelector('.card-status');
+            const freezeButton = cardItem.querySelector('.fa-snowflake').closest('button');
+            
+            const isActive = statusElement.classList.contains('status-active');
+            
+            if (isActive) {
+                statusElement.textContent = 'Frozen';
+                statusElement.className = 'card-status status-frozen';
+                freezeButton.innerHTML = '<i class="fas fa-play"></i> Unfreeze';
+                showNotification('Card frozen successfully', 'success');
+            } else {
+                statusElement.textContent = 'Active';
+                statusElement.className = 'card-status status-active';
+                freezeButton.innerHTML = '<i class="fas fa-snowflake"></i> Freeze';
+                showNotification('Card activated successfully', 'success');
+            }
+        }
+
+        function addFundsToCard(cardNumber) {
+            const amount = prompt(`Enter amount to add to card ${cardNumber}:`, '50');
+            if (amount && !isNaN(amount) && amount > 0) {
+                // Simulate API call
+                setTimeout(() => {
+                    const balanceElement = document.querySelector(`.card-number:contains("${cardNumber}")`)
+                        .closest('.card-item')
+                        .querySelector('.card-balance');
+                    
+                    const currentBalance = parseFloat(balanceElement.textContent.replace('$', ''));
+                    const newBalance = currentBalance + parseFloat(amount);
+                    balanceElement.textContent = `$${newBalance.toFixed(2)}`;
+                    
+                    showNotification(`$${amount} added to card successfully`, 'success');
+                    updateTotalBalance();
+                }, 1000);
+            }
+        }
+
+        function updateTotalBalance() {
+            let total = 0;
+            document.querySelectorAll('.card-balance').forEach(balance => {
+                total += parseFloat(balance.textContent.replace('$', ''));
+            });
+            
+            document.querySelector('.balance-amount').textContent = `$${total.toFixed(2)}`;
+        }
+
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            // You can display this somewhere in the dashboard if needed
+        }
+
+        function loadUserData() {
+            // Simulate loading user data
+            console.log('Loading user data...');
+        }
+
+        function updateRealTimeData() {
+            // Simulate real-time updates
+            console.log('Updating real-time data...');
+        }
+
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check' : 'exclamation'}-circle"></i>
+                ${message}
+            `;
+            
+            // Add styles for notification
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#2ecc71' : '#e74c3c'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Utility function to check if element contains text
+        Element.prototype.contains = function(text) {
+            return this.textContent.includes(text);
+        };
+
+        // Modal functions (simplified for demo)
+        function showAddFundsModal() {
+            alert('Add Funds modal would open here');
+        }
+
+        function showCreateCardModal() {
+            alert('Create Card modal would open here');
+        }
+
+        function showLimitsModal() {
+            alert('Set Limits modal would open here');
+        }
+
+        function showReportsModal() {
+            alert('Reports modal would open here');
+        }
+    </script>
+</body>
+</html>
